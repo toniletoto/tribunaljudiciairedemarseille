@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portail — Tribunal Judiciaire de Marseille</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="portal-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="brand-badge">TJ MARSEILLE</span>
+        <div>
+          <h1>Portail du Tribunal Judiciaire de Marseille</h1>
+          <p class="subtitle">Suivi des dossiers, messagerie et signature</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <button type="button" class="nav-btn active" data-tab="dossiers">Dossiers</button>
+        <button type="button" class="nav-btn" data-tab="messagerie">Messagerie</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <!-- Onglet Dossiers (sans section Audiences Programmées) -->
+    <section id="tab-dossiers" class="tab-panel active">
+      <div class="card">
+        <div class="card-head">
+          <h2>Dossiers en cours</h2>
+          <input id="dossierSearch" type="search" placeholder="Rechercher un dossier ou une référence..." />
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Référence</th>
+              <th>Intitulé</th>
+              <th>Service</th>
+              <th>État</th>
+            </tr>
+          </thead>
+          <tbody id="dossiersBody">
+            <tr>
+              <td>TJ-13-2026-0412</td>
+              <td>Notification de procédure civile</td>
+              <td>Greffe civil</td>
+              <td><span class="status status-open">En cours</span></td>
+            </tr>
+            <tr>
+              <td>TJ-13-2026-0589</td>
+              <td>Transmission de pièces justificatives</td>
+              <td>Accueil unique du justiciable</td>
+              <td><span class="status status-pending">En attente</span></td>
+            </tr>
+            <tr>
+              <td>TJ-13-2026-0704</td>
+              <td>Demande d'extrait ou copie de décision</td>
+              <td>Service des copies</td>
+              <td><span class="status status-done">Traité</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Onglet Messagerie avec signature tracée OU import d'image -->
+    <section id="tab-messagerie" class="tab-panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Messagerie</h2>
+          <span class="pill">Signature tracée ou image</span>
+        </div>
+
+        <div id="messagesList" class="messages-list">
+          <div class="empty-msg">Aucun message envoyé pour le moment.</div>
+        </div>
+
+        <form id="messageForm" class="message-form">
+          <div class="field-row">
+            <label for="senderName">Expéditeur</label>
+            <input id="senderName" type="text" placeholder="Votre nom ou qualité" />
+          </div>
+
+          <div class="field-row">
+            <label for="messageText">Message</label>
+            <textarea id="messageText" rows="4" placeholder="Rédigez votre message..."></textarea>
+          </div>
+
+          <div class="signature-block">
+            <div class="signature-top">
+              <span class="sig-title">Signature</span>
+              <div class="sig-mode-group" role="group" aria-label="Mode de signature">
+                <button type="button" id="btnSigDraw" class="mode-btn active">Tracer une signature</button>
+                <button type="button" id="btnSigImage" class="mode-btn">Ajouter une image</button>
+                <button type="button" id="btnSigNone" class="mode-btn">Sans signature</button>
+              </div>
+            </div>
+
+            <!-- Option 1 : signature en tracé -->
+            <div id="panelSigDraw" class="sig-panel">
+              <canvas id="sigCanvas" width="480" height="125"></canvas>
+              <div class="sig-actions">
+                <button type="button" id="clearSigBtn" class="btn-secondary">Effacer le tracé</button>
+                <span class="hint">Signez avec la souris, le stylet ou le doigt.</span>
+              </div>
+            </div>
+
+            <!-- Option 2 : importer une image si l'utilisateur ne veut pas tracer -->
+            <div id="panelSigImage" class="sig-panel hidden">
+              <div class="image-controls">
+                <label for="sigImageInput" class="btn-secondary file-btn">Importer une image (PNG, JPG, WEBP)</label>
+                <input id="sigImageInput" type="file" accept="image/*" class="hidden-input" />
+                <button type="button" id="removeSigImageBtn" class="btn-secondary hidden">Supprimer l'image</button>
+              </div>
+              <p class="hint">Utilisez cette option si vous ne souhaitez pas tracer votre signature à main levée.</p>
+              <div id="sigImagePreviewWrap" class="sig-preview-wrap hidden">
+                <img id="sigImagePreview" alt="Aperçu de la signature importée" />
+              </div>
+            </div>
+
+            <!-- Option 3 : sans signature -->
+            <div id="panelSigNone" class="sig-panel hidden">
+              <p class="hint">Aucune signature ne sera ajoutée à ce message.</p>
+            </div>
+          </div>
+
+          <div class="form-footer">
+            <span id="formStatus" class="form-status"></span>
+            <button type="submit" class="btn-primary">Envoyer le message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
